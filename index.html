@@ -72,20 +72,21 @@
   .hero-inner {
     min-height: calc(100vh - var(--navh)); min-height: calc(100svh - var(--navh));
     display: flex; flex-direction: column; align-items: flex-start;
-    padding-top: 40px; padding-bottom: 40px;
+    padding-top: 24px; padding-bottom: 28px;
   }
   .eyebrow { font-size: 13px; font-weight: 500; letter-spacing: 0.02em; margin-bottom: 16px; }
-  h1 { font-weight: 600; font-size: 36px; line-height: 1; letter-spacing: -0.045em; }
-  .hero-sub { margin-top: 20px; max-width: 560px; font-size: 17px; line-height: 1.5; color: var(--text-soft); }
-  .hero-cta { margin-top: auto; }
+  h1 { font-weight: 600; font-size: min(66px, 17vw); line-height: 0.95; letter-spacing: -0.055em; margin-top: auto; }
+  .hero .eyebrow { color: #C9C9C4; margin-bottom: 24px; }
+  .hero-foot { width: 100%; display: flex; flex-direction: column; gap: 24px; border-top: 1px solid var(--on-dark); margin-top: 32px; padding-top: 24px; }
+  .hero-sub { max-width: 560px; font-size: 17px; line-height: 1.5; color: var(--on-dark-soft); }
   .btn {
     display: inline-flex; align-items: center; justify-content: center;
     width: 100%; min-height: 48px; padding: 0 28px;
     font: inherit; font-size: 14px; font-weight: 500; text-decoration: none;
     border-radius: 0; cursor: pointer; transition: background 0.2s, color 0.2s;
   }
-  .btn-light { background: var(--white); color: var(--black); border: 1px solid var(--black); }
-  .btn-light:hover { background: var(--black); color: var(--white); }
+  .btn-light, .dark a.btn-light { background: var(--white); color: var(--black); border: 1px solid var(--white); }
+  .btn-light:hover, .dark a.btn-light:hover { background: var(--black); color: var(--white); }
   .btn-dark { background: var(--black); color: var(--white); border: 1px solid var(--black); }
   .btn-dark:hover { background: var(--white); color: var(--black); }
   .btn[disabled] { opacity: 0.6; cursor: default; }
@@ -96,18 +97,18 @@
   .lead { font-size: 17px; color: var(--text-soft); }
 
   /* WHAT WE DO */
-  .focus .eyebrow { color: #C9C9C4; }
+  .focus { background: var(--grey-band); color: var(--text); }
   .pillars { margin-top: 32px; display: grid; grid-template-columns: 1fr; }
-  .pillar { border-top: 1px solid var(--rule-dark); padding: 24px 0; min-width: 0; }
+  .pillar { border-top: 1px solid var(--black); padding: 24px 0; min-width: 0; }
   .pillar:last-child { padding-bottom: 0; }
-  .pillar-n { font-size: 13px; font-weight: 500; color: var(--on-dark-mute); margin-bottom: 12px; }
+  .pillar-n { font-size: 13px; font-weight: 500; color: var(--text-mute); margin-bottom: 12px; }
   .pillar-h { font-weight: 600; font-size: 22px; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 10px; }
-  .pillar-p { color: var(--on-dark-soft); }
+  .pillar-p { color: var(--text-soft); }
 
   /* TEAM */
-  .team { background: var(--grey-band); }
+  .team .eyebrow { color: #C9C9C4; }
   .team-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
-  .team-para { padding-top: 20px; border-top: 1px solid var(--black); }
+  .team-para { padding-top: 20px; border-top: 1px solid var(--on-dark); color: var(--on-dark-soft); }
 
   /* CONTACT */
   .divider { display: flex; align-items: center; gap: 20px; margin-bottom: 40px; }
@@ -154,11 +155,13 @@
     :root { --pad: 32px; --navh: 73px; }
     nav { padding-top: 12px; padding-bottom: 12px; }
     .nav-links { width: auto; gap: 32px; border-top: 0; margin-top: 0; }
-    .hero-inner { min-height: min(calc(100svh - var(--navh)), 760px); justify-content: flex-end; padding-top: 56px; padding-bottom: 64px; }
-    h1 { font-size: clamp(56px, 8.1vw, 104px); line-height: 0.95; letter-spacing: -0.055em; }
+    .hero-inner { min-height: min(calc(100svh - var(--navh)), 760px); padding-top: 40px; padding-bottom: 48px; }
+    h1 { font-size: min(154px, 12vw); line-height: 0.92; letter-spacing: -0.06em; }
+    h1 .ph { display: none; }
     .eyebrow { margin-bottom: 24px; }
-    .hero-sub { margin-top: 32px; font-size: 19px; }
-    .hero-cta { margin-top: 36px; }
+    .hero-foot { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 48px; margin-top: 40px; }
+    .hero-sub { font-size: 18px; }
+    .hero-cta { flex: 0 0 auto; }
     .btn { width: auto; }
     .band { padding-top: 96px; padding-bottom: 96px; }
     h2 { font-size: clamp(36px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.045em; }
@@ -176,7 +179,7 @@
     :root { --pad: 48px; }
     .band { padding-top: 120px; padding-bottom: 120px; }
     .pillars { margin-top: 64px; grid-template-columns: repeat(3, 1fr); }
-    .pillar { border-top: 0; border-left: 1px solid var(--rule-dark); padding: 4px 28px 8px; }
+    .pillar { border-top: 0; border-left: 1px solid var(--black); padding: 4px 28px 8px; }
     .pillar:last-child { padding-bottom: 8px; }
     .team-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 64px; align-items: start; }
     .team h2 { font-size: clamp(36px, 3.7vw, 52px); }
@@ -201,18 +204,18 @@
   </nav>
 </div>
 
-<section class="hero paper" id="home">
+<section class="hero dark" id="home">
   <div class="wrap hero-inner">
-    <!-- INK BRUSH STROKE: reserved spot. When the real brush stroke image is supplied, place it here
-         (phones: between the headline and the paragraph; desktop: upper right of the hero). -->
     <p class="eyebrow">Startups &middot; Business Acquisitions &middot; Real Estate</p>
-    <h1>Capital<br>with conviction</h1>
-    <p class="hero-sub">The Inkstone Group is a private investment office founded by accredited investors and operators from McKinsey, Apple, and Goldman Sachs.</p>
-    <a href="#contact" class="btn btn-light hero-cta">Get In Touch</a>
+    <h1>Capital<br>with <br class="ph">conviction</h1>
+    <div class="hero-foot">
+      <p class="hero-sub">The Inkstone Group is a private investment office founded by accredited investors and operators from McKinsey, Apple, and Goldman Sachs.</p>
+      <a href="#contact" class="btn btn-light hero-cta">Get In Touch</a>
+    </div>
   </div>
 </section>
 
-<section class="focus dark" id="focus">
+<section class="focus" id="focus">
   <div class="wrap band">
     <p class="eyebrow">What We Do</p>
     <h2>Three ways we put<br>capital to work</h2>
@@ -236,7 +239,7 @@
   </div>
 </section>
 
-<section class="team" id="team">
+<section class="team dark" id="team">
   <div class="wrap band">
     <p class="eyebrow">Our Team</p>
     <div class="team-grid">
